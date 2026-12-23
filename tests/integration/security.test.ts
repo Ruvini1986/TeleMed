@@ -47,6 +47,15 @@ test('another doctor cannot complete or annotate the appointment', async () => {
   assert.equal((await app.call('POST', `/api/appointments/${id}/notes`, otherDoctor.token, { body: 'x' })).status, 404);
 });
 
+test('a doctor cannot book or cancel', async () => {
+  assert.equal((await app.call('POST', '/api/appointments', doctor.token, { doctorId: doctor.id, slotStart: '2030-01-02T09:30:00.000Z' })).status, 403);
+  assert.equal((await app.call('POST', `/api/appointments/${id}/cancel`, doctor.token)).status, 403);
+});
+
+test('a patient cannot add a note to their own appointment', async () => {
+  assert.equal((await app.call('POST', `/api/appointments/${id}/notes`, alice, { body: 'x' })).status, 403);
+});
+
 test('registration cannot choose a role', async () => {
   const response = await app.call('POST', '/api/register', undefined, { email: 'evil@example.test', password: PASSWORD, name: 'E', dateOfBirth: '1990-01-01', role: 'ADMIN' });
   assert.equal(response.body.role, 'PATIENT');

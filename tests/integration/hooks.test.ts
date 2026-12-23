@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 
@@ -18,3 +19,7 @@ test('slot hook blocks replacing a reservation', () => assert.equal(run('slot-at
 test('slot hook blocks reserving outside the repository', () => assert.equal(run('slot-atomicity.ts', '/p/src/api/x.ts', 'INSERT INTO slot_reservations').status, 2));
 test('slot hook blocks editing an applied migration', () => assert.equal(run('slot-atomicity.ts', join(root, 'src/infrastructure/migrations/001_init.sql'), 'x').status, 2));
 test('slot hook allows a new migration', () => assert.equal(run('slot-atomicity.ts', join(root, 'src/infrastructure/migrations/999_new.sql'), 'x').status, 0));
+test('the loadable plugin manifest matches the root copy', () => {
+  const read = (path: string) => readFileSync(join(root, path), 'utf8');
+  assert.equal(read('.claude-plugin/plugin.json'), read('plugin.json'));
+});

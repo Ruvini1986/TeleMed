@@ -1,10 +1,11 @@
 $ node --test tests/architecture/layers.test.ts
-2026-12-23T23:31:19Z
-✔ domain depends only on itself (2.7362ms)
-✔ application depends only on domain and itself (0.9043ms)
-✔ api does not reach into infrastructure or the database (0.8428ms)
-✔ infrastructure does not depend on api (1.0969ms)
-✔ SQL appears only in infrastructure (2.2745ms)
+baseline: 36319c7 + uncommitted changes
+2026-12-23T23:47:06Z
+✔ domain depends only on itself (1.2668ms)
+✔ application depends only on domain and itself (0.3958ms)
+✔ api does not reach into infrastructure or the database (0.2699ms)
+✔ infrastructure does not depend on api (0.4301ms)
+✔ SQL appears only in infrastructure (0.7301ms)
 ℹ tests 5
 ℹ suites 0
 ℹ pass 5
@@ -12,5 +13,5 @@ $ node --test tests/architecture/layers.test.ts
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 106.1972
+ℹ duration_ms 92.6214
 exit code: 0

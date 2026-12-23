@@ -1,5 +1,6 @@
 $ npm run validate:mcp
-2026-12-23T23:31:23Z
+baseline: 36319c7 + uncommitted changes
+2026-12-23T23:47:10Z
 
 > validate:mcp
 > node scripts/validate-playwright-mcp.ts

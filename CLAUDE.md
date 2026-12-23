@@ -35,3 +35,10 @@
 - Never fabricate results, screenshots, coverage, CI runs, Harness runs, history or PRs.
 - Status labels: `PASS` (verified with evidence), `PARTIAL`, `FAIL`, `BLOCKED` (cannot verify). Only `PASS` counts.
 - Keep `PROJECT_STATUS.md` current.
+
+## Project map
+- `docs/official/PROVISIONAL-*.md` are **not official**. Never cite them as official requirements.
+- Spec: `docs/specs/`. Sprint contracts: `docs/sprints/`. Status and gaps: `PROJECT_STATUS.md`, `docs/assessment/`.
+- Code: `src/{domain,application,infrastructure,api}`; see `docs/architecture/architecture-summary.md`.
+- Checks: `npm run typecheck`, `npm run test:coverage`, `npm run test:ui`, `npm run validate:mcp`.
+- `plugin.json` and `.claude-plugin/plugin.json` must stay identical.

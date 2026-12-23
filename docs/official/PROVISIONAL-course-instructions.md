@@ -19,3 +19,6 @@
 ## Working rules
 - No hand-coding of production code (official wording NEEDS OFFICIAL VERIFICATION).
 - Synthetic data only. No fabricated results or evidence.
+
+## Self-healing workflow (PROVISIONAL — NEEDS OFFICIAL VERIFICATION)
+Listed as a candidate in `TELEMED_60_MINUTE_ASSESSMENT_PROMPT.md` and `TELEMED_MARKS_FIRST_EXECUTION_PROMPT.md`. No available source defines its behaviour or marks. **Not implemented.**
