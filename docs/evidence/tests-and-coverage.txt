@@ -1,0 +1,105 @@
+$ npm run test:coverage
+2026-12-23T23:31:17Z
+
+> test:coverage
+> node --test --experimental-test-coverage --test-coverage-lines=90 --test-coverage-branches=85 --test-coverage-include="src/**" "tests/{unit,integration,architecture}/**/*.test.ts"
+
+✔ domain depends only on itself (3.1971ms)
+✔ application depends only on domain and itself (1.3183ms)
+✔ api does not reach into infrastructure or the database (0.9137ms)
+✔ infrastructure does not depend on api (1.4994ms)
+✔ SQL appears only in infrastructure (4.937ms)
+✔ catalogue filters by specialty and name (422.1019ms)
+✔ AC-05: a taken slot cannot be booked again (5.2055ms)
+✔ rescheduling moves the reservation with the same doctor (3.9362ms)
+✔ a failed reschedule keeps the original slot (3.5321ms)
+✔ cancelling frees the slot and closes the appointment (3.8131ms)
+✔ timing rules and the 14-day window hold at the HTTP boundary (55.9895ms)
+✔ completion then append-only notes, readable by patient and doctor (89.8013ms)
+✔ AC-05: simultaneous HTTP bookings give exactly one success (718.0043ms)
+✔ NFR-08: separate database connections on parallel threads cannot double book (482.0886ms)
+✔ NFR-07: health returns 200 within one second of startup (153.3878ms)
+✔ PHI hook blocks logging of health data without echoing it (150.9881ms)
+✔ PHI hook blocks a multi-line log call (96.4546ms)
+✔ PHI hook allows safe logging (104.1706ms)
+✔ slot hook blocks replacing a reservation (106.4716ms)
+✔ slot hook blocks reserving outside the repository (100.8958ms)
+✔ slot hook blocks editing an applied migration (100.9559ms)
+✔ slot hook allows a new migration (95.8752ms)
+✔ NFR-02/08: history rows cannot be updated or deleted (339.8107ms)
+✔ profile changes add versions (135.5103ms)
+✔ NFR-05: an edited or removed migration is refused (7.2895ms)
+✔ protected routes need a valid token (442.7317ms)
+✔ a patient cannot see or change another patient's appointment (5.3996ms)
+✔ roles are enforced (4.7111ms)
+✔ another doctor cannot complete or annotate the appointment (2.4719ms)
+✔ registration cannot choose a role (56.8194ms)
+✔ bad input is rejected without leaking internals (45.1172ms)
+✔ repeated failed logins are throttled (245.6605ms)
+✔ multi-byte text survives a split request body, and omitted history is kept (64.9619ms)
+✔ NFR-03/06: logs are JSON with correlation IDs and no secrets or health data (1.3331ms)
+✔ cancel is allowed exactly one hour before (1.6127ms)
+✔ cancel is refused inside one hour (0.4184ms)
+✔ reschedule keeps the appointment booked (0.0799ms)
+✔ reschedule is refused inside one hour (0.0647ms)
+✔ completion is allowed once started (0.0893ms)
+✔ completion is refused before the start (0.086ms)
+✔ cancelled and completed appointments are final (0.1952ms)
+✔ the treating doctor can write a note after completion (0.1787ms)
+✔ another doctor cannot write a note (0.327ms)
+✔ notes are refused before completion (0.1619ms)
+✔ sensitive keys are redacted and other fields kept (2.5191ms)
+✔ parses into integer minor units (1.3345ms)
+✔ values that drift in floating point stay exact (0.2387ms)
+✔ rejects numbers, negatives and extra decimals (0.8239ms)
+✔ formats with two decimals (0.7258ms)
+✔ passwords are salted and verified (185.8153ms)
+✔ a valid token yields the actor (1.2036ms)
+✔ a tampered role is rejected (0.1678ms)
+✔ tokens expire after one hour (0.098ms)
+✔ a token signed with another secret is rejected (0.0974ms)
+✔ window holds 14 days of 30-minute slots (1.6491ms)
+✔ the last slot is on day 14 (0.2713ms)
+✔ past slots today are excluded (0.1799ms)
+✔ a slot inside hours is bookable (0.2537ms)
+✔ day 15 is not bookable (0.2002ms)
+✔ off-grid and out-of-hours times are not bookable (0.2034ms)
+✔ email is normalised (1.1505ms)
+✔ malformed email is rejected (0.5349ms)
+✔ short password is rejected (0.0967ms)
+✔ impossible and future birth dates are rejected (0.3793ms)
+✔ working hours must be ordered whole hours (0.5996ms)
+ℹ tests 65
+ℹ suites 0
+ℹ pass 65
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1438.461
+ℹ start of coverage report
+ℹ -----------------------------------------------------------------
+ℹ file             | line % | branch % | funcs % | uncovered lines
+ℹ -----------------------------------------------------------------
+ℹ src              |        |          |         | 
+ℹ  api             |        |          |         | 
+ℹ   server.ts      |  96.67 |    89.80 |  100.00 | 73-75
+ℹ  app.ts          | 100.00 |    75.00 |  100.00 | 
+ℹ  application     |        |          |         | 
+ℹ   services.ts    | 100.00 |    97.87 |   96.88 | 
+ℹ  domain          |        |          |         | 
+ℹ   appointment.ts | 100.00 |   100.00 |  100.00 | 
+ℹ   errors.ts      | 100.00 |   100.00 |  100.00 | 
+ℹ   money.ts       | 100.00 |    83.33 |  100.00 | 
+ℹ   slots.ts       | 100.00 |   100.00 |  100.00 | 
+ℹ   validation.ts  | 100.00 |   100.00 |  100.00 | 
+ℹ  infrastructure  |        |          |         | 
+ℹ   database.ts    | 100.00 |   100.00 |  100.00 | 
+ℹ   logger.ts      | 100.00 |   100.00 |   75.00 | 
+ℹ   repository.ts  | 100.00 |   100.00 |  100.00 | 
+ℹ   security.ts    | 100.00 |   100.00 |  100.00 | 
+ℹ -----------------------------------------------------------------
+ℹ all files        |  99.42 |    95.98 |   98.11 | 
+ℹ -----------------------------------------------------------------
+ℹ end of coverage report
+exit code: 0

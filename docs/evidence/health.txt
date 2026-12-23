@@ -1,0 +1,6 @@
+$ bash -c PORT=3111 DATABASE_PATH=:memory: node src/main.ts & P=$!; sleep 1; curl -s -w " HTTP %{http_code} in %{time_total}s\n" http://127.0.0.1:3111/health; kill $P
+2026-12-23T23:31:28Z
+{"event":"listening","port":3111}
+{"status":"ok"}{"time":"2026-12-23T23:31:30.713Z","correlationId":"0a78e558-3d54-4079-8c2a-85ee7b85cb1e","method":"GET","route":"/health","status":200,"ms":2}
+ HTTP 200 in 0.004763s
+exit code: 0

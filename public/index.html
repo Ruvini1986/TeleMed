@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>TeleMed</title></head>
+<body>
+<h1>TeleMed</h1>
+<p id="message" role="status"></p>
+
+<section id="signed-out">
+  <form id="login">
+    <h2>Sign in</h2>
+    <label>Email <input name="email" type="email" required></label>
+    <label>Password <input name="password" type="password" required></label>
+    <button>Sign in</button>
+  </form>
+  <form id="register">
+    <h2>Register as a patient</h2>
+    <label>Full name <input name="name" required></label>
+    <label>Date of birth <input name="dateOfBirth" type="date" required></label>
+    <label>New email <input name="email" type="email" required></label>
+    <label>New password <input name="password" type="password" minlength="10" required></label>
+    <button>Register</button>
+  </form>
+</section>
+
+<section id="signed-in" hidden>
+  <button id="logout">Sign out</button>
+
+  <div data-role="PATIENT">
+    <form id="profile">
+      <h2>My profile</h2>
+      <label>Name <input name="name" required></label>
+      <label>Born <input name="dateOfBirth" type="date" required></label>
+      <label>Medical history <textarea name="medicalHistory"></textarea></label>
+      <button>Save profile</button>
+    </form>
+    <form id="search">
+      <h2>Find a doctor</h2>
+      <label>Specialty <input name="specialty"></label>
+      <label>Doctor name <input name="name"></label>
+      <button>Search</button>
+    </form>
+    <ul id="doctors"></ul>
+    <ul id="slots"></ul>
+  </div>
+
+  <form id="onboard" data-role="ADMIN">
+    <h2>Onboard a doctor</h2>
+    <label>Name <input name="name" required></label>
+    <label>Specialty <input name="specialty" required></label>
+    <label>Fee <input name="fee" required></label>
+    <label>From hour (UTC) <input name="startHour" type="number" min="0" max="23" required></label>
+    <label>To hour (UTC) <input name="endHour" type="number" min="1" max="24" required></label>
+    <label>Email <input name="email" type="email" required></label>
+    <label>Temporary password <input name="password" type="password" minlength="10" required></label>
+    <button>Add doctor</button>
+  </form>
+
+  <h2>Appointments</h2>
+  <ul id="appointments"></ul>
+</section>
+<script src="/app.js" type="module"></script>
+</body>
+</html>

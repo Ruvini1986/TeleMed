@@ -1,0 +1,7 @@
+$ npm run typecheck
+2026-12-23T23:31:16Z
+
+> typecheck
+> tsc --noEmit
+
+exit code: 0

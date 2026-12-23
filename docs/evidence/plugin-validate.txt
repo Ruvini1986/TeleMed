@@ -1,0 +1,10 @@
+$ node_modules/@anthropic-ai/claude-agent-sdk-win32-x64/claude.exe plugin validate ./plugin.json
+2026-12-23T23:31:26Z
+Validating plugin manifest: c:\virtu\Tel\plugin.json
+
+⚠ Found 1 warning:
+
+  ❯ author: No author information provided. Consider adding author details for plugin attribution
+
+✔ Validation passed with warnings
+exit code: 0

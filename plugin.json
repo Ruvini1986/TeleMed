@@ -1,0 +1,9 @@
+{
+  "name": "telemed",
+  "version": "0.1.0",
+  "description": "TeleMed booking agents, skills, commands and safety hooks",
+  "agents": ["./.claude/agents/booking-agent.md", "./.claude/agents/appointment-state-validator.md"],
+  "skills": "./.claude/skills",
+  "commands": "./.claude/commands",
+  "hooks": "./scripts/hooks/hooks.json"
+}
