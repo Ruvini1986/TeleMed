@@ -1,6 +1,6 @@
 # Assessment Gaps
 
-Baseline: commit `36319c7` (implementation), after `4847e54` (original files). Later changes are uncommitted.
+Commits: `4847e54` (original files), `36319c7` (implementation), `144dea7` (remediation, 31 files; working tree clean afterwards). All local; nothing pushed.
 
 ## Official sources (all missing)
 | Source | Leaves unverified |
@@ -18,7 +18,8 @@ The documents in `docs/official/` are provisional substitutes. **All 100 marks a
 - Screenshots and browser traces: none.
 - Sprint 01 Evaluator not re-run after its fixes.
 - `generate-ac-tests` has not generated tests (official AC wording missing).
-- Test files are committed in one commit only; a "10 test files across history" rule may not be met.
+- 15 test files are committed: 14 in `36319c7` and one more in `144dea7`. Whether this meets a "10 test files across history" rule is unverified.
+- Plugin directory publication: the validator reports a short README, no licence, no icon and no install line. Not addressed, because no available source requires publication.
 - Open code findings: `docs/evidence/evidence-index.md`.
 
 ## Product limits

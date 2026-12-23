@@ -2,8 +2,8 @@
 
 - Date: 2026-12-24
 - Current branch: `main`
-- Latest commit: `36319c7` (implementation), after baseline `4847e54`
-- Current phase: readiness remediation done, **uncommitted**
+- Commits: `4847e54` (original files), `36319c7` (implementation), `144dea7` (remediation, 31 files); any later commit is documentation only
+- Current phase: remediation committed locally in `144dea7`; the working tree was clean after that commit. Nothing pushed.
 - Official rubric located: NO
 - Official Business Case located: NO
 
@@ -23,6 +23,7 @@
 
 ## Blocked / not verified
 - All marks: official sources missing.
+- Plugin directory publication: not ready (see `docs/evidence/evidence-index.md`).
 
 ## Tests actually run
 | Command | Result | Evidence |
@@ -33,11 +34,11 @@
 | `npm run validate:mcp` | PASS | `playwright-mcp.txt` |
 
 ## Next highest-value actions
-1. Review and commit the uncommitted changes.
-2. Obtain the official sources.
-3. Fix the open security findings; push to a chosen remote for CI.
+1. Obtain the official sources.
+2. Fix the open security findings.
+3. Push to a chosen remote and record a CI run.
 
 ## Safety
 - Original files unchanged: YES
-- No commit, push, remote or deployment in this remediation: YES
+- Commits are local only; no push, remote or deployment: YES
 - No shared/external environment modified: YES (Agent SDK and agent runs used your Claude account)

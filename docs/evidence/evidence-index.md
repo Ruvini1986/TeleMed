@@ -1,6 +1,8 @@
 # Evidence Index
 
-Code baseline: commit `36319c7`. Latest local runs (2026-12-24, Windows 11, Node 26) include **uncommitted** changes: tests, `scripts/check-slot.ts`, `.claude-plugin/plugin.json` and documents. `src/` and `public/` are identical to the baseline.
+Application code: commit `36319c7`. Remediation: commit `144dea7` (31 files; working tree clean afterwards). Local runs on 2026-12-24, Windows 11, Node 26.
+
+**Reading the captured files:** several say "uncommitted changes". That was true when they were captured, before `144dea7`, and they are kept unedited. The code, tests and configuration they ran against were then committed in `144dea7`.
 
 ## Automated runs
 | File | Result |
@@ -10,9 +12,24 @@ Code baseline: commit `36319c7`. Latest local runs (2026-12-24, Windows 11, Node
 | `architecture.txt` | 5/5 |
 | `ui.txt` | 1/1 browser test (Edge) |
 | `playwright-mcp.txt` | Project script drove a patient registration through the MCP server |
-| `plugin-validate.txt` | Both manifests pass, with a missing-author warning |
+| `plugin-validate.txt` | Both manifests validate (exit 0) with warnings; see below |
 | `audit.txt` | 0 vulnerabilities |
 | `health.txt` | `/health` returned 200 (run before commit `36319c7`, not repeated) |
+
+## Plugin validation detail
+Both `.claude-plugin/plugin.json` and `plugin.json` pass manifest validation. The saved output also reports:
+
+| Level | Report |
+|---|---|
+| Warning | No author (both manifests) |
+| Warning | `CLAUDE.md` at the plugin root is not loaded as plugin context |
+| Note | Network hosts not declared |
+| Directory problem | README too short (36 words; 40 required) |
+| Directory problem | No licence |
+| Directory warning | No icon |
+| Advice | No marketplace install line in the README |
+
+The directory items do not change the validation result, but they may matter if the plugin has to be published to a plugin directory: the validator says the directory refuses a submission for the two problems. **The plugin is not claimed to be publishable.** No licence, icon, author or install line has been added, because the official requirements are unavailable and these are the owner's decisions.
 
 ## Claude component runs
 | File | Shows |
@@ -20,7 +37,7 @@ Code baseline: commit `36319c7`. Latest local runs (2026-12-24, Windows 11, Node
 | `agent-runs.md` | Both agents (summaries) |
 | `skills-and-commands.md` | Both skills and both commands, captured by script. `generate-ac-tests` only on its refusal path |
 | `plugin-load.md` | Plugin loading and one plugin hook |
-| `hooks-live.md` | Both project hooks blocking writes (transcribed; before the commit) |
+| `hooks-live.md` | Both project hooks blocking writes (transcribed; before `36319c7`) |
 | `workflow-evaluator.md` | Sprint 01 Evaluator, run before the sprint 01 fixes |
 | `sprint-02-planner.md`, `sprint-02-generator.md`, `sprint-02-evaluator.md` | Full Planner → Generator → Evaluator run on two missing tests |
 
